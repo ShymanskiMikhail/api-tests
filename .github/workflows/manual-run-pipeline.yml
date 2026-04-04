@@ -16,20 +16,18 @@ jobs:
         node-version: '18.x'
     
     - name: Install dependencies
-      run: npm install
+      run: npm ci
     
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     
     - name: Run API tests
-      run: npm run tests:api -- --reporter=html
-      env:
-        PLAYWRIGHT_HTML_REPORT: playwright-report-api
+      run: npx playwright test --grep "@api" --reporter=html
     
     - name: Upload API test report
       if: always()
       uses: actions/upload-artifact@v4
       with:
         name: playwright-report-api
-        path: playwright-report-api/
+        path: playwright-report/
         retention-days: 7
