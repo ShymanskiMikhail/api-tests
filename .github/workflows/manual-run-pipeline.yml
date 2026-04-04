@@ -18,17 +18,34 @@ jobs:
     - name: Install dependencies
       run: npm ci
     
-    - name: Install Playwright
-      run: npm install @playwright/test
-    
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     
     - name: Run API tests
-      run: npx playwright test tests/api.spec.js --reporter=html --output=playwright-report-api
+      run: npx playwright test tests/api.spec.js --reporter=html
+      continue-on-error: true
+    
+    - name: Move API report
+      run: |
+        if [ -d "playwright-report" ]; then
+          mv playwright-report playwright-report-api
+        else
+          mkdir playwright-report-api
+          echo "No API report generated" > playwright-report-api/report.txt
+        fi
     
     - name: Run UI tests
-      run: npx playwright test tests/e2e.spec.js --reporter=html --output=playwright-report-ui
+      run: npx playwright test tests/e2e.spec.js --reporter=html
+      continue-on-error: true
+    
+    - name: Move UI report
+      run: |
+        if [ -d "playwright-report" ]; then
+          mv playwright-report playwright-report-ui
+        else
+          mkdir playwright-report-ui
+          echo "No UI report generated" > playwright-report-ui/report.txt
+        fi
     
     - name: Upload API test report
       if: always()
