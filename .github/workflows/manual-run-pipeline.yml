@@ -21,13 +21,28 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     
+    - name: Run UI tests
+      run: npx playwright test --grep "@ui" --reporter=html
+      env:
+        PLAYWRIGHT_HTML_REPORT: playwright-report-ui
+    
     - name: Run API tests
       run: npx playwright test --grep "@api" --reporter=html
+      env:
+        PLAYWRIGHT_HTML_REPORT: playwright-report-api
+    
+    - name: Upload UI test report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: playwright-report-ui
+        path: playwright-report-ui/
+        retention-days: 7
     
     - name: Upload API test report
       if: always()
       uses: actions/upload-artifact@v4
       with:
         name: playwright-report-api
-        path: playwright-report/
+        path: playwright-report-api/
         retention-days: 7
