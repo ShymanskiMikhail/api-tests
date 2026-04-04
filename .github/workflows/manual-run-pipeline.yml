@@ -25,17 +25,17 @@ jobs:
       run: npx playwright install --with-deps
     
     - name: Run API tests
-      run: npx playwright test tests/api.spec.js --reporter=html
+      run: npx playwright test tests/api.spec.js --reporter=html --output=playwright-report-api
     
     - name: Run UI tests
-      run: npx playwright test tests/e2e.spec.js --reporter=html
+      run: npx playwright test tests/e2e.spec.js --reporter=html --output=playwright-report-ui
     
     - name: Upload API test report
       if: always()
       uses: actions/upload-artifact@v4
       with:
         name: playwright-report-api
-        path: playwright-report/
+        path: playwright-report-api/
         retention-days: 7
     
     - name: Upload UI test report
@@ -43,5 +43,5 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: playwright-report-ui
-        path: playwright-report/
+        path: playwright-report-ui/
         retention-days: 7
