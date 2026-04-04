@@ -31,7 +31,7 @@ test.describe('API tests for Restful-booker', () => {
     additionalneeds: "Dinner"
   };
   
-  test('Create booking - POST /booking', async ({ request }) => {
+  test('Create booking - POST /booking @api', async ({ request }) => {
     const response = await request.post(`${baseURL}/booking`, {
       data: bookingData,
       headers: {
@@ -56,7 +56,7 @@ test.describe('API tests for Restful-booker', () => {
     expect(responseBody.booking).toHaveProperty('additionalneeds', bookingData.additionalneeds);
   });
   
-  test('Get booking - GET /booking/{id}', async ({ request }) => {
+  test('Get booking - GET /booking/{id} @api', async ({ request }) => {
     if (!bookingId) {
       return;
     }
@@ -76,7 +76,7 @@ test.describe('API tests for Restful-booker', () => {
     expect(responseBody).toHaveProperty('additionalneeds', bookingData.additionalneeds);
   });
   
-  test('Update booking - PUT /booking/{id}', async ({ request }) => {
+  test('Update booking - PUT /booking/{id} @api', async ({ request }) => {
     if (!bookingId) {
       return;
     }
@@ -117,7 +117,7 @@ test.describe('API tests for Restful-booker', () => {
     expect(updateBody).toHaveProperty('additionalneeds', updatedBookingData.additionalneeds);
   });
   
-  test('Delete booking - DELETE /booking/{id}', async ({ request }) => {
+  test('Delete booking - DELETE /booking/{id} @api', async ({ request }) => {
     if (!bookingId) {
       return;
     }
