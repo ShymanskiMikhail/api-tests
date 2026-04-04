@@ -11,7 +11,7 @@ test.setTimeout(60000);
 
 test.describe('E2E сценарий покупки', () => {
     
-    test('Пользователь должен успешно совершить покупку самого дорогого товара', async ({ page }) => {
+    test('Пользователь должен успешно совершить покупку самого дорогого товара @ui', async ({ page }) => {
         
         const loginPage = new LoginPage(page);
         const productPage = new ProductPage(page);
